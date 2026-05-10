@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>我的衣橱</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/frame.css" />
+  </head>
+  <body class="bg-white text-black antialiased">
+    <div class="phone-root bg-white">
+      <header class="status-bar shrink-0">
+        <span id="status-time">9:41</span>
+        <span class="notch-space"></span>
+        <span class="text-[10px]">●●●</span>
+      </header>
+
+      <div class="scroll-main">
+        <div class="px-4 pb-28 pt-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h1 id="ward-title" class="text-xl font-bold"></h1>
+              <p id="ward-summary" class="mt-1 text-sm text-gray-500"></p>
+            </div>
+            <button
+              type="button"
+              id="report-btn"
+              class="shrink-0 rounded-full bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-800"
+            ></button>
+          </div>
+
+          <div class="mt-5 flex gap-2">
+            <button
+              type="button"
+              id="primary-cta"
+              class="min-w-0 flex-[7] rounded-full bg-black py-3 text-center text-sm font-semibold text-white shadow-sm hover:opacity-90"
+            ></button>
+            <button
+              type="button"
+              id="secondary-cta"
+              class="min-w-0 flex-[3] rounded-full border border-gray-200 bg-white py-3 text-center text-sm font-semibold text-black hover:bg-gray-50"
+            ></button>
+          </div>
+
+          <div id="cat-row" class="mt-5 flex gap-2 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"></div>
+
+          <div id="item-grid" class="mt-2 grid grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+
+      <nav
+        class="fixed bottom-0 left-0 right-0 z-10 mx-auto w-[360px] border-t border-gray-100 bg-white px-2 pt-2"
+        style="max-width: var(--phone-width)"
+      >
+        <div class="flex justify-around pb-1">
+          <div class="flex w-16 flex-col items-center gap-0.5 text-gray-400">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-width="2" d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z" />
+            </svg>
+            <span class="text-[11px]">穿搭广场</span>
+            <span class="h-1 w-1 rounded-full bg-transparent"></span>
+          </div>
+          <div class="flex w-16 flex-col items-center gap-0.5">
+            <svg class="h-6 w-6 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-width="1.8" d="M12 3l7 4v6c0 4-3 7-7 7s-7-3-7-7V7l7-4z" />
+            </svg>
+            <span class="text-[11px] font-semibold text-black">我的衣橱</span>
+            <span class="h-1 w-1 rounded-full bg-black"></span>
+          </div>
+          <div class="flex w-16 flex-col items-center gap-0.5 text-gray-400">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l1.09 3.26L16 6l-3 2.18L14 12l-2-1.5L10 12l1-3.82L8 6l2.91-.74L12 2z" />
+            </svg>
+            <span class="text-[11px]">智能搭配</span>
+            <span class="h-1 w-1 rounded-full bg-transparent"></span>
+          </div>
+          <div class="flex w-16 flex-col items-center gap-0.5 text-gray-400">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <circle cx="12" cy="8" r="3.5" stroke-width="1.8" />
+              <path stroke-width="1.8" stroke-linecap="round" d="M5 20c1.5-3 4-4 7-4s5.5 1 7 4" />
+            </svg>
+            <span class="text-[11px]">我的</span>
+            <span class="h-1 w-1 rounded-full bg-transparent"></span>
+          </div>
+        </div>
+        <div class="home-indicator"></div>
+      </nav>
+    </div>
+
+    <script src="../js/mock-data.js"></script>
+    <script>
+      (function () {
+        var D = window.APP_DATA;
+        var W = D.wardrobe;
+        document.getElementById("status-time").textContent = D.statusTime;
+        document.getElementById("ward-title").textContent = W.title;
+        document.getElementById("ward-summary").textContent = W.summary;
+        document.getElementById("report-btn").textContent = W.reportLabel;
+        document.getElementById("primary-cta").textContent = W.primaryCta;
+        document.getElementById("secondary-cta").textContent = W.secondaryCta;
+
+        var catRow = document.getElementById("cat-row");
+        W.categories.forEach(function (c) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          var label = c.count != null ? c.label + " " + c.count : c.label;
+          btn.textContent = label;
+          btn.className = c.active
+            ? "shrink-0 rounded-full bg-black px-3 py-1.5 text-xs font-medium text-white"
+            : "shrink-0 rounded-full bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-700";
+          catRow.appendChild(btn);
+        });
+
+        var grid = document.getElementById("item-grid");
+        W.items.forEach(function (item) {
+          var card = document.createElement("article");
+          card.className = "overflow-hidden rounded-2xl bg-white";
+
+          var wrap = document.createElement("div");
+          wrap.className = "relative overflow-hidden rounded-xl";
+
+          var img = document.createElement("img");
+          img.src = item.imageUrl;
+          img.alt = "";
+          img.className = "aspect-[4/5] w-full object-cover";
+          img.loading = "lazy";
+          wrap.appendChild(img);
+
+          if (item.status) {
+            var badge = document.createElement("span");
+            badge.className =
+              "absolute right-2 top-2 rounded-full bg-black px-2 py-0.5 text-[10px] font-medium text-white";
+            badge.textContent = item.status;
+            wrap.appendChild(badge);
+          }
+
+          var body = document.createElement("div");
+          body.className = "space-y-1.5 px-0.5 pt-2 pb-3";
+
+          var name = document.createElement("h2");
+          name.className = "text-sm font-bold leading-snug";
+          name.textContent = item.name;
+
+          var row = document.createElement("div");
+          row.className = "flex flex-wrap items-center justify-between gap-1";
+          var tags = document.createElement("div");
+          tags.className = "flex flex-wrap gap-1";
+          item.tags.forEach(function (t) {
+            var s = document.createElement("span");
+            s.className = "rounded-full bg-gray-50 px-2 py-0.5 text-[10px] text-gray-500";
+            s.textContent = t;
+            tags.appendChild(s);
+          });
+          var cnt = document.createElement("span");
+          cnt.className = "shrink-0 text-[10px] text-gray-400";
+          cnt.textContent = "穿" + item.wearCount + "次";
+          row.appendChild(tags);
+          row.appendChild(cnt);
+
+          var price = document.createElement("div");
+          price.className = "text-sm font-bold";
+          price.textContent = item.price;
+
+          body.appendChild(name);
+          body.appendChild(row);
+          body.appendChild(price);
+
+          card.appendChild(wrap);
+          card.appendChild(body);
+          grid.appendChild(card);
+        });
+      })();
+    </script>
+  </body>
+</html>

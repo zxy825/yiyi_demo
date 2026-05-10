@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Outfit Square — 原型平铺</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      .device-shell {
+        width: 376px;
+        border-radius: 28px;
+        border: 10px solid #111827;
+        box-shadow:
+          0 25px 50px -12px rgb(0 0 0 / 0.35),
+          0 0 0 1px rgb(255 255 255 / 0.06) inset;
+        overflow: hidden;
+        background: #111827;
+      }
+      .device-screen {
+        width: 360px;
+        height: 780px;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #000;
+      }
+      .device-screen iframe {
+        display: block;
+        width: 360px;
+        height: 780px;
+        border: 0;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-slate-100 antialiased">
+    <header class="border-b border-slate-200 bg-white px-6 py-6 shadow-sm">
+      <h1 class="text-xl font-semibold text-slate-900">穿搭广场 · 小程序原型（iframe 平铺）</h1>
+      <p class="mt-2 max-w-3xl text-sm text-slate-600">
+        下列每个「设备框」嵌入独立 HTML 页面，数据来自
+        <code class="rounded bg-slate-100 px-1.5 py-0.5 text-xs">js/mock-data.js</code>
+        ，便于后续替换为接口。建议使用本地静态服务器打开本目录。
+      </p>
+    </header>
+
+    <main
+      class="mx-auto grid max-w-[1600px] grid-cols-[repeat(auto-fill,minmax(380px,1fr))] gap-10 p-8"
+    >
+      <section class="flex flex-col items-center">
+        <h2 class="mb-3 text-center text-sm font-medium text-slate-700">穿搭广场</h2>
+        <div class="device-shell">
+          <div class="device-screen">
+            <iframe src="pages/home.html" title="穿搭广场" loading="lazy"></iframe>
+          </div>
+        </div>
+        <p class="mt-2 text-xs text-slate-500">pages/home.html</p>
+      </section>
+
+      <section class="flex flex-col items-center">
+        <h2 class="mb-3 text-center text-sm font-medium text-slate-700">搜索</h2>
+        <div class="device-shell">
+          <div class="device-screen">
+            <iframe src="pages/search.html" title="搜索" loading="lazy"></iframe>
+          </div>
+        </div>
+        <p class="mt-2 text-xs text-slate-500">pages/search.html</p>
+      </section>
+
+      <section class="flex flex-col items-center">
+        <h2 class="mb-3 text-center text-sm font-medium text-slate-700">发布 OOTD</h2>
+        <div class="device-shell">
+          <div class="device-screen">
+            <iframe src="pages/post.html" title="发布 OOTD" loading="lazy"></iframe>
+          </div>
+        </div>
+        <p class="mt-2 text-xs text-slate-500">pages/post.html</p>
+      </section>
+
+      <section class="flex flex-col items-center">
+        <h2 class="mb-3 text-center text-sm font-medium text-slate-700">我的衣橱</h2>
+        <div class="device-shell">
+          <div class="device-screen">
+            <iframe src="pages/wardrobe.html" title="我的衣橱" loading="lazy"></iframe>
+          </div>
+        </div>
+        <p class="mt-2 text-xs text-slate-500">pages/wardrobe.html</p>
+      </section>
+
+      <section class="flex flex-col items-center">
+        <h2 class="mb-3 text-center text-sm font-medium text-slate-700">智能搭配</h2>
+        <div class="device-shell">
+          <div class="device-screen">
+            <iframe src="pages/matching.html" title="智能搭配" loading="lazy"></iframe>
+          </div>
+        </div>
+        <p class="mt-2 text-xs text-slate-500">pages/matching.html</p>
+      </section>
+
+      <section class="flex flex-col items-center">
+        <h2 class="mb-3 text-center text-sm font-medium text-slate-700">我的（占位）</h2>
+        <div class="device-shell">
+          <div class="device-screen">
+            <iframe src="pages/profile.html" title="我的" loading="lazy"></iframe>
+          </div>
+        </div>
+        <p class="mt-2 text-xs text-slate-500">pages/profile.html</p>
+      </section>
+    </main>
+  </body>
+</html>

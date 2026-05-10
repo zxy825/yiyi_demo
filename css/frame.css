@@ -1,0 +1,106 @@
+/**
+ * 原型公用：iframe 内页面根容器与安全区。
+ * 设备尺寸变量供页面 width/min-height 使用。
+ */
+:root {
+  --phone-width: 360px;
+  --phone-height: 780px;
+  --safe-top: 44px;
+  --safe-bottom: 28px;
+}
+
+html,
+body {
+  margin: 0;
+  width: var(--phone-width);
+  min-height: var(--phone-height);
+  overflow-x: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Noto Sans SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.phone-root {
+  width: var(--phone-width);
+  min-height: var(--phone-height);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+/**
+ * 页面切换动效：统一管理进入与离场的轻量过渡。
+ */
+.page-transition-surface {
+  opacity: 0.01;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease;
+  will-change: opacity, transform;
+}
+
+.page-transition-surface.is-page-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.page-transition-surface.is-page-leaving-left,
+.page-transition-surface.is-page-leaving-right {
+  pointer-events: none;
+  opacity: 0;
+}
+
+.page-transition-surface.is-page-leaving-left {
+  transform: translate3d(-18px, 0, 0);
+}
+
+.page-transition-surface.is-page-leaving-right {
+  transform: translate3d(18px, 0, 0);
+}
+
+.status-bar {
+  flex-shrink: 0;
+  height: 28px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: #000;
+}
+
+.status-bar .notch-space {
+  flex: 1;
+  max-width: 120px;
+}
+
+.scroll-main {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.bottom-tab-spacer {
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.home-indicator {
+  height: 24px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 6px;
+}
+
+.home-indicator::after {
+  content: "";
+  width: 128px;
+  height: 4px;
+  border-radius: 9999px;
+  background: #e5e7eb;
+}

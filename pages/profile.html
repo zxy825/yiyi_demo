@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>我的</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/frame.css" />
+  </head>
+  <body class="bg-white text-black antialiased">
+    <div class="phone-root bg-white">
+      <header class="status-bar shrink-0">
+        <span id="status-time">9:41</span>
+        <span class="notch-space"></span>
+        <span class="text-[10px]">100%</span>
+      </header>
+
+      <div class="scroll-main">
+        <div class="px-4 pb-28 pt-6">
+          <div class="flex flex-col items-center">
+            <img id="avatar" src="" alt="" class="h-24 w-24 rounded-full object-cover ring-4 ring-gray-100" />
+            <h1 id="nickname" class="mt-4 text-xl font-bold"></h1>
+            <p id="bio" class="mt-2 text-center text-sm text-gray-500"></p>
+          </div>
+
+          <ul id="menu" class="mt-10 divide-y divide-gray-100 rounded-2xl border border-gray-100 bg-white shadow-sm"></ul>
+        </div>
+      </div>
+
+      <nav
+        class="fixed bottom-0 left-0 right-0 z-10 mx-auto w-[360px] border-t border-gray-100 bg-white px-2 pt-2"
+        style="max-width: var(--phone-width)"
+      >
+        <div class="flex justify-around pb-1">
+          <div class="flex w-16 flex-col items-center gap-0.5 text-gray-400">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-width="2" d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z" />
+            </svg>
+            <span class="text-[11px]">穿搭广场</span>
+            <span class="h-1 w-1 rounded-full bg-transparent"></span>
+          </div>
+          <div class="flex w-16 flex-col items-center gap-0.5 text-gray-400">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-width="1.8" d="M12 3l7 4v6c0 4-3 7-7 7s-7-3-7-7V7l7-4z" />
+            </svg>
+            <span class="text-[11px]">我的衣橱</span>
+            <span class="h-1 w-1 rounded-full bg-transparent"></span>
+          </div>
+          <div class="flex w-16 flex-col items-center gap-0.5 text-gray-400">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l1.09 3.26L16 6l-3 2.18L14 12l-2-1.5L10 12l1-3.82L8 6l2.91-.74L12 2z" />
+            </svg>
+            <span class="text-[11px]">智能搭配</span>
+            <span class="h-1 w-1 rounded-full bg-transparent"></span>
+          </div>
+          <div class="flex w-16 flex-col items-center gap-0.5">
+            <svg class="h-6 w-6 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <circle cx="12" cy="8" r="3.5" stroke-width="1.8" />
+              <path stroke-width="1.8" stroke-linecap="round" d="M5 20c1.5-3 4-4 7-4s5.5 1 7 4" />
+            </svg>
+            <span class="text-[11px] font-semibold text-black">我的</span>
+            <span class="h-1 w-1 rounded-full bg-black"></span>
+          </div>
+        </div>
+        <div class="home-indicator"></div>
+      </nav>
+    </div>
+
+    <script src="../js/mock-data.js"></script>
+    <script>
+      (function () {
+        var D = window.APP_DATA;
+        document.getElementById("status-time").textContent = D.statusTime;
+        document.getElementById("avatar").src = D.profile.avatarUrl;
+        document.getElementById("nickname").textContent = D.profile.nickname;
+        document.getElementById("bio").textContent = D.profile.bio;
+
+        var ul = document.getElementById("menu");
+        D.profile.menu.forEach(function (item) {
+          var li = document.createElement("li");
+          li.className =
+            "flex cursor-pointer items-center justify-between px-4 py-4 text-sm hover:bg-gray-50 first:rounded-t-2xl last:rounded-b-2xl";
+          li.innerHTML =
+            '<span>' +
+            item.label +
+            '</span><svg class="h-4 w-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>';
+          ul.appendChild(li);
+        });
+      })();
+    </script>
+  </body>
+</html>

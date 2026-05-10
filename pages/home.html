@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>穿搭广场</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              page: "#ffffff",
+              muted: "#999999",
+              line: "#f2f2f2",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="../css/frame.css" />
+  </head>
+  <body class="bg-white text-black antialiased">
+    <div id="page-shell" class="phone-root page-transition-surface bg-white">
+      <header class="status-bar shrink-0 border-b border-transparent">
+        <span id="status-time">9:41</span>
+        <span class="notch-space"></span>
+        <span class="flex items-center gap-1 text-[10px] font-normal">
+          <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 3C7.03 3 3 7.03 3 12h18c0-4.97-4.03-9-9-9zm0 18c4.97 0 9-4.03 9-9H3c0 4.97 4.03 9 9 9z"
+            />
+          </svg>
+          <svg class="h-3.5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M2 18h20v2H2v-2zm2-4h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4zM4 8h4v4H4V8zm6 0h4v4h-4V8zm6 0h4v4h-4V8zM4 2h4v4H4V2zm6 0h4v4h-4V2zm6 0h4v4h-4V2z" />
+          </svg>
+        </span>
+      </header>
+
+      <div class="scroll-main">
+        <div class="px-4 pt-2">
+          <div class="flex items-center justify-between">
+            <h1 id="page-title" class="text-xl font-bold tracking-tight">穿搭广场</h1>
+            <div class="flex items-center gap-4">
+              <button
+                id="search-button"
+                type="button"
+                class="rounded-full p-1 text-black hover:opacity-70"
+                aria-label="搜索"
+              >
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z"
+                  />
+                </svg>
+              </button>
+              <button
+                id="post-button"
+                type="button"
+                class="rounded-full p-1 text-black hover:opacity-70"
+                aria-label="发布"
+              >
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14M5 12h14" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="category-row" class="mt-4 flex gap-2 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"></div>
+
+          <div id="feed-grid" class="mt-2 grid grid-cols-2 gap-3 pb-28"></div>
+        </div>
+      </div>
+
+      <nav
+        class="fixed bottom-0 left-0 right-0 z-10 mx-auto w-[360px] border-t border-gray-100 bg-white px-2 pt-2"
+        style="max-width: var(--phone-width)"
+      >
+        <div class="flex justify-around pb-1">
+          <div class="flex w-16 flex-col items-center gap-0.5">
+            <svg class="h-6 w-6 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-width="2" d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z" />
+            </svg>
+            <span class="text-[11px] font-semibold text-black">穿搭广场</span>
+            <span class="h-1 w-1 rounded-full bg-black"></span>
+          </div>
+          <div class="flex w-16 flex-col items-center gap-0.5 text-gray-400">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path
+                stroke-width="1.8"
+                d="M12 3l7 4v6c0 4-3 7-7 7s-7-3-7-7V7l7-4z"
+              />
+            </svg>
+            <span class="text-[11px]">我的衣橱</span>
+            <span class="h-1 w-1 rounded-full bg-transparent"></span>
+          </div>
+          <div class="flex w-16 flex-col items-center gap-0.5 text-gray-400">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l1.09 3.26L16 6l-3 2.18L14 12l-2-1.5L10 12l1-3.82L8 6l2.91-.74L12 2z" />
+            </svg>
+            <span class="text-[11px]">智能搭配</span>
+            <span class="h-1 w-1 rounded-full bg-transparent"></span>
+          </div>
+          <div class="flex w-16 flex-col items-center gap-0.5 text-gray-400">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <circle cx="12" cy="8" r="3.5" stroke-width="1.8" />
+              <path stroke-width="1.8" stroke-linecap="round" d="M5 20c1.5-3 4-4 7-4s5.5 1 7 4" />
+            </svg>
+            <span class="text-[11px]">我的</span>
+            <span class="h-1 w-1 rounded-full bg-transparent"></span>
+          </div>
+        </div>
+        <div class="home-indicator"></div>
+      </nav>
+    </div>
+
+    <script src="../js/mock-data.js"></script>
+    <script>
+      (function () {
+        var D = window.APP_DATA;
+        var pageShell = document.getElementById("page-shell");
+        var searchButton = document.getElementById("search-button");
+        var postButton = document.getElementById("post-button");
+
+        /**
+         * 初始化当前页面的进入动效。
+         */
+        function initializePageTransition() {
+          window.requestAnimationFrame(function () {
+            pageShell.classList.add("is-page-visible");
+          });
+        }
+
+        /**
+         * 播放离场动效后再跳转到目标页面。
+         */
+        function navigateWithTransition(targetPath, leaveClassName) {
+          pageShell.classList.remove("is-page-leaving-left", "is-page-leaving-right");
+          pageShell.classList.add(leaveClassName);
+
+          window.setTimeout(function () {
+            window.location.href = targetPath;
+          }, 220);
+        }
+
+        document.getElementById("status-time").textContent = D.statusTime;
+        document.getElementById("page-title").textContent = D.home.title;
+
+        var catRow = document.getElementById("category-row");
+        D.home.categories.forEach(function (c) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = c.label;
+          btn.className = c.active
+            ? "shrink-0 rounded-full bg-black px-4 py-1.5 text-sm font-medium text-white"
+            : "shrink-0 rounded-full border border-gray-200 bg-white px-4 py-1.5 text-sm font-medium text-gray-600";
+          catRow.appendChild(btn);
+        });
+
+        var grid = document.getElementById("feed-grid");
+        D.home.feed.forEach(function (item) {
+          var card = document.createElement("article");
+          card.className = "overflow-hidden rounded-2xl bg-white";
+
+          var imgWrap = document.createElement("div");
+          imgWrap.className = "relative overflow-hidden rounded-t-2xl";
+
+          var img = document.createElement("img");
+          img.src = item.imageUrl;
+          img.alt = "";
+          img.className = "h-auto w-full object-cover";
+          img.loading = "lazy";
+          imgWrap.appendChild(img);
+
+          var body = document.createElement("div");
+          body.className = "space-y-2 px-0.5 pt-2 pb-3";
+
+          var title = document.createElement("h2");
+          title.className = "line-clamp-2 text-sm font-semibold leading-snug text-black";
+          title.textContent = item.title;
+
+          var tagRow = document.createElement("div");
+          tagRow.className = "flex flex-wrap gap-1";
+          item.tags.forEach(function (t) {
+            var span = document.createElement("span");
+            span.className = "rounded-full bg-gray-50 px-2 py-0.5 text-[10px] text-gray-500";
+            span.textContent = t;
+            tagRow.appendChild(span);
+          });
+
+          var foot = document.createElement("div");
+          foot.className = "flex items-center justify-between pt-1";
+
+          var user = document.createElement("div");
+          user.className = "flex min-w-0 flex-1 items-center gap-1.5";
+          var av = document.createElement("img");
+          av.src = item.avatarUrl;
+          av.alt = "";
+          av.className = "h-6 w-6 shrink-0 rounded-full object-cover";
+          var name = document.createElement("span");
+          name.className = "truncate text-xs text-gray-700";
+          name.textContent = item.userName;
+          user.appendChild(av);
+          user.appendChild(name);
+
+          var like = document.createElement("div");
+          like.className = "flex shrink-0 items-center gap-0.5 text-xs text-gray-600";
+          like.innerHTML =
+            (item.liked
+              ? '<svg class="h-4 w-4 text-red-500" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 6 4 4 6.5 4c1.74 0 3.41 1.01 4.5 2.09C12.09 5.01 13.76 4 15.5 4 18 4 20 6 20 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'
+              : '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-width="2" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 6 4 4 6.5 4c1.74 0 3.41 1.01 4.5 2.09C12.09 5.01 13.76 4 15.5 4 18 4 20 6 20 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') +
+            '<span>' +
+            item.likes +
+            "</span>";
+
+          foot.appendChild(user);
+          foot.appendChild(like);
+
+          body.appendChild(title);
+          body.appendChild(tagRow);
+          body.appendChild(foot);
+
+          card.appendChild(imgWrap);
+          card.appendChild(body);
+          grid.appendChild(card);
+        });
+
+        searchButton.addEventListener("click", function () {
+          navigateWithTransition("search.html", "is-page-leaving-left");
+        });
+
+        postButton.addEventListener("click", function () {
+          navigateWithTransition("post.html", "is-page-leaving-left");
+        });
+
+        initializePageTransition();
+      })();
+    </script>
+  </body>
+</html>

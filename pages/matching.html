@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>智能搭配</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/frame.css" />
+  </head>
+  <body class="antialiased" style="background-color: #f9f9f9">
+    <div class="phone-root min-h-[780px]" style="background-color: #f9f9f9">
+      <header class="status-bar shrink-0 bg-[#f9f9f9]">
+        <span id="status-time">9:41</span>
+        <span class="notch-space"></span>
+        <span class="text-[10px]">▮▮▮</span>
+      </header>
+
+      <div class="scroll-main">
+        <div class="px-4 pb-28 pt-3">
+          <h1 id="mat-title" class="text-2xl font-bold text-[#1a1a1a]"></h1>
+          <p id="mat-sub" class="mt-1 text-sm text-gray-500"></p>
+
+          <div id="ai-card" class="mt-6 flex items-center gap-4 rounded-3xl bg-black p-5 text-white shadow-lg">
+            <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/10">
+              <svg class="h-8 w-8 text-white" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2l1.2 3.6L17 7l-3.6 2.6L15 14l-3-2.2L9 14l1.6-4.4L7 7l3.8-1.4L12 2z" />
+              </svg>
+            </span>
+            <span class="min-w-0 flex-1">
+              <span id="ai-title" class="block text-lg font-bold"></span>
+              <span id="ai-sub" class="mt-1 block text-sm text-gray-400"></span>
+            </span>
+          </div>
+
+          <div
+            id="diy-card"
+            class="mt-4 flex items-center gap-4 rounded-3xl border border-gray-200 bg-white p-5 shadow-sm"
+          >
+            <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gray-100">
+              <svg class="h-8 w-8 text-[#1a1a1a]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M4 16l4-8 4 5 4-9 4 12H4z"
+                />
+              </svg>
+            </span>
+            <span class="min-w-0 flex-1">
+              <span id="diy-title" class="block text-lg font-bold text-[#1a1a1a]"></span>
+              <span id="diy-sub" class="mt-1 block text-sm text-gray-500"></span>
+            </span>
+          </div>
+
+          <div class="mt-8 flex items-center justify-between">
+            <div class="flex items-center gap-2 text-base font-bold text-[#1a1a1a]">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  stroke-width="2"
+                  d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"
+                />
+              </svg>
+              <span id="plan-title"></span>
+            </div>
+            <div class="flex gap-2">
+              <button
+                type="button"
+                class="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-600 hover:bg-gray-50"
+                aria-label="衣橱"
+              >
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-width="1.8" d="M6 4h12v16H6z M9 8h6v8H9z" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-600 hover:bg-gray-50"
+                aria-label="提醒"
+              >
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-width="1.8"
+                    d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2c0 .5-.2 1-.6 1.4L4 17h5m6 0a3 3 0 11-6 0h6z"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-4 rounded-3xl bg-white p-4 shadow-sm">
+            <div id="cal-month" class="text-sm font-semibold text-[#1a1a1a]"></div>
+            <div
+              class="mt-4 grid grid-cols-7 gap-y-1 text-center text-xs font-medium text-gray-400"
+            >
+              <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span
+              ><span>六</span>
+            </div>
+            <div id="cal-grid" class="mt-2 grid grid-cols-7 gap-y-3 text-center text-sm"></div>
+          </div>
+        </div>
+      </div>
+
+      <nav
+        class="fixed bottom-0 left-0 right-0 z-10 mx-auto w-[360px] border-t border-gray-100 bg-white px-2 pt-2"
+        style="max-width: var(--phone-width)"
+      >
+        <div class="flex justify-around pb-1">
+          <div class="flex w-16 flex-col items-center gap-0.5 text-gray-400">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-width="2" d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z" />
+            </svg>
+            <span class="text-[11px]">穿搭广场</span>
+            <span class="h-1 w-1 rounded-full bg-transparent"></span>
+          </div>
+          <div class="flex w-16 flex-col items-center gap-0.5 text-gray-400">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-width="1.8" d="M12 3l7 4v6c0 4-3 7-7 7s-7-3-7-7V7l7-4z" />
+            </svg>
+            <span class="text-[11px]">我的衣橱</span>
+            <span class="h-1 w-1 rounded-full bg-transparent"></span>
+          </div>
+          <div class="flex w-16 flex-col items-center gap-0.5">
+            <svg class="h-6 w-6 text-black" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l1.09 3.26L16 6l-3 2.18L14 12l-2-1.5L10 12l1-3.82L8 6l2.91-.74L12 2z" />
+            </svg>
+            <span class="text-[11px] font-semibold text-black">智能搭配</span>
+            <span class="h-1 w-1 rounded-full bg-black"></span>
+          </div>
+          <div class="flex w-16 flex-col items-center gap-0.5 text-gray-400">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <circle cx="12" cy="8" r="3.5" stroke-width="1.8" />
+              <path stroke-width="1.8" stroke-linecap="round" d="M5 20c1.5-3 4-4 7-4s5.5 1 7 4" />
+            </svg>
+            <span class="text-[11px]">我的</span>
+            <span class="h-1 w-1 rounded-full bg-transparent"></span>
+          </div>
+        </div>
+        <div class="home-indicator"></div>
+      </nav>
+    </div>
+
+    <script src="../js/mock-data.js"></script>
+    <script>
+      (function () {
+        var D = window.APP_DATA;
+        var C = D.matching.calendar;
+        document.getElementById("status-time").textContent = D.statusTime;
+        document.getElementById("mat-title").textContent = D.matching.title;
+        document.getElementById("mat-sub").textContent = D.matching.subtitle;
+        document.getElementById("ai-title").textContent = D.matching.aiCard.title;
+        document.getElementById("ai-sub").textContent = D.matching.aiCard.subtitle;
+        document.getElementById("diy-title").textContent = D.matching.diyCard.title;
+        document.getElementById("diy-sub").textContent = D.matching.diyCard.subtitle;
+        document.getElementById("plan-title").textContent = D.matching.planTitle;
+        document.getElementById("cal-month").textContent = C.monthLabel;
+
+        var first = new Date(C.year, C.month - 1, 1).getDay();
+        var grid = document.getElementById("cal-grid");
+        var dotted = {};
+        C.dottedDays.forEach(function (d) {
+          dotted[d] = true;
+        });
+
+        for (var i = 0; i < first; i++) {
+          var empty = document.createElement("div");
+          grid.appendChild(empty);
+        }
+
+        for (var day = 1; day <= C.lastDayShown; day++) {
+          var cell = document.createElement("div");
+          cell.className = "flex flex-col items-center justify-start gap-1 py-1";
+
+          var inner = document.createElement("div");
+          inner.className =
+            "flex h-8 w-8 items-center justify-center rounded-full text-sm " +
+            (day === C.selectedDay ? "bg-black font-semibold text-white" : "text-[#1a1a1a]");
+          inner.textContent = String(day);
+          cell.appendChild(inner);
+
+          if (dotted[day]) {
+            var dot = document.createElement("span");
+            dot.className = "h-1 w-1 rounded-full bg-black";
+            cell.appendChild(dot);
+          } else {
+            var pad = document.createElement("span");
+            pad.className = "h-1 w-1";
+            cell.appendChild(pad);
+          }
+
+          grid.appendChild(cell);
+        }
+      })();
+    </script>
+  </body>
+</html>
