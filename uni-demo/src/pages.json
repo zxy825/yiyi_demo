@@ -1,0 +1,34 @@
+{
+  "pages": [
+    {
+      "path": "pages/home/home",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "穿搭广场",
+        "backgroundColor": "#ffffff"
+      }
+    },
+    {
+      "path": "pages/search/search",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "搜索",
+        "backgroundColor": "#f8f8f8"
+      }
+    },
+    {
+      "path": "pages/post/post",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "发布 OOTD",
+        "backgroundColor": "#ffffff"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "Outfit Square",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#ffffff"
+  }
+}

@@ -1,0 +1,100 @@
+$page-width: 750rpx;
+$safe-bottom: env(safe-area-inset-bottom);
+
+page {
+  background: #ffffff;
+  color: #000000;
+  font-size: 28rpx;
+  min-height: 100%;
+}
+
+view,
+text,
+button,
+input,
+textarea,
+scroll-view,
+image {
+  box-sizing: border-box;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  line-height: 1.2;
+  border: none;
+  background: transparent;
+}
+
+button::after {
+  border: none;
+}
+
+.page-root {
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+.page-root.page-muted {
+  background: #f8f8f8;
+}
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56rpx;
+  padding: 0 32rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.notch-space {
+  flex: 1;
+}
+
+.page-body {
+  padding: 24rpx 32rpx 40rpx;
+}
+
+.bottom-safe-space {
+  height: calc(28rpx + #{$safe-bottom});
+}
+
+.icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 999rpx;
+}
+
+.pill-chip {
+  flex-shrink: 0;
+  padding: 16rpx 28rpx;
+  border-radius: 999rpx;
+  background: #f2f2f2;
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.pill-chip.active {
+  background: #000000;
+  color: #ffffff;
+}
+
+.card-panel {
+  border-radius: 32rpx;
+  background: #ffffff;
+  box-shadow: 0 8rpx 24rpx rgba(15, 23, 42, 0.04);
+}
+
+.muted-text {
+  color: #999999;
+}
+
+.divider-line {
+  height: 2rpx;
+  background: #f2f2f2;
+}

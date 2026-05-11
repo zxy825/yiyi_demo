@@ -2,6 +2,11 @@
 node_modules/
 dist/
 build/
+unpackage/
+.hbuilderx/
+node_modules/
+dist/
+build/
 .vscode/
 .idea/
 *.log
