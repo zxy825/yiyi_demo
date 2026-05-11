@@ -33,11 +33,11 @@
       </scroll-view>
 
       <view class="feed-grid">
-        <view v-for="item in homeData.feed" :key="item.id" class="feed-card">
+        <view v-for="item in feedItems" :key="item.id" class="feed-card">
           <image class="feed-image" :src="item.imageUrl" mode="widthFix"></image>
           <view class="feed-body">
             <text class="feed-title">{{ item.title }}</text>
-            <view class="tag-row">
+            <view v-if="item.tags.length" class="tag-row">
               <text v-for="tag in item.tags" :key="tag" class="tag-chip">{{ tag }}</text>
             </view>
             <view class="feed-footer">
@@ -67,7 +67,14 @@
 </template>
 
 <script setup>
+import { onMounted, ref } from "vue";
+import { onShow } from "@dcloudio/uni-app";
+import { fetchPublicOotdPosts } from "../../api/ootd";
+import { getApiBaseUrl } from "../../config/env";
 import { appData } from "../../mock/app-data";
+
+const REFRESH_STORAGE_KEY = "ootdSquareShouldRefresh";
+const ASSET_BASE_URL = getApiBaseUrl();
 
 const statusTime = appData.statusTime;
 const homeData = appData.home;
@@ -81,6 +88,18 @@ const pageTabs = appData.tabs.map((tab) => ({
   ...tab,
   active: tab.id === "square",
 }));
+const feedItems = ref(normalizeFeedItems(homeData.feed));
+
+onMounted(() => {
+  loadPublicFeed();
+});
+
+onShow(() => {
+  if (uni.getStorageSync(REFRESH_STORAGE_KEY) === "1") {
+    uni.removeStorageSync(REFRESH_STORAGE_KEY);
+    loadPublicFeed();
+  }
+});
 
 /**
  * 跳转到搜索页。
@@ -101,6 +120,20 @@ function handlePostNavigate() {
 }
 
 /**
+ * 拉取公开广场列表，失败时保留本地 mock 数据兜底。
+ */
+async function loadPublicFeed() {
+  try {
+    const response = await fetchPublicOotdPosts();
+    if (response?.items?.length) {
+      feedItems.value = normalizeFeedItems(response.items);
+    }
+  } catch (error) {
+    feedItems.value = normalizeFeedItems(homeData.feed);
+  }
+}
+
+/**
  * 在四个主页面之间切换。
  */
 function handleTabNavigate(tabId) {
@@ -111,6 +144,47 @@ function handleTabNavigate(tabId) {
   uni.reLaunch({
     url: tabRouteMap[tabId],
   });
+}
+
+/**
+ * 将后端和 mock 数据统一转换为广场卡片结构。
+ *
+ * @param {Array} items 原始列表数据
+ * @returns {Array} 标准化后的列表
+ */
+function normalizeFeedItems(items) {
+  return (items || []).map((item) => ({
+    id: item.id,
+    imageUrl: resolveAssetUrl(item.imageUrl),
+    title: item.title || item.displayText || "今日 OOTD",
+    tags: item.tags || [],
+    userName: item.userName || "穿搭爱好者",
+    avatarUrl: resolveAssetUrl(item.avatarUrl || "https://picsum.photos/seed/profile/120/120"),
+    likes: item.likes || "0",
+    liked: Boolean(item.liked),
+  }));
+}
+
+/**
+ * 将后端返回的相对静态资源地址补全为可访问的完整 URL。
+ *
+ * @param {string} url 原始资源地址
+ * @returns {string} 可访问资源地址
+ */
+function resolveAssetUrl(url) {
+  if (!url) {
+    return "";
+  }
+
+  if (/^(https?:)?\/\//.test(url) || url.startsWith("data:")) {
+    return url;
+  }
+
+  if (url.startsWith("/")) {
+    return `${ASSET_BASE_URL}${url}`;
+  }
+
+  return `${ASSET_BASE_URL}/${url.replace(/^\/+/, "")}`;
 }
 </script>
 
