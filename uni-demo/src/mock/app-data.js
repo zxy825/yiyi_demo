@@ -1,3 +1,17 @@
+const svgToBase64 = (svg) => `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+
+const squareInactive = svgToBase64('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>');
+const squareActive = svgToBase64('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>');
+
+const wardrobeInactive = svgToBase64('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.66 6.98l-3.23-1.62A3.01 3.01 0 0016.09 5H7.91a3.01 3.01 0 00-1.34.36L3.34 6.98a1.5 1.5 0 00-.58 2.06l.8 1.4a1.5 1.5 0 002.06.58L6 10.8V19a2 2 0 002 2h8a2 2 0 002-2v-8.2l.38.22a1.5 1.5 0 002.06-.58l.8-1.4a1.5 1.5 0 00-.58-2.06z"/></svg>');
+const wardrobeActive = svgToBase64('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.66 6.98l-3.23-1.62A3.01 3.01 0 0016.09 5H7.91a3.01 3.01 0 00-1.34.36L3.34 6.98a1.5 1.5 0 00-.58 2.06l.8 1.4a1.5 1.5 0 002.06.58L6 10.8V19a2 2 0 002 2h8a2 2 0 002-2v-8.2l.38.22a1.5 1.5 0 002.06-.58l.8-1.4a1.5 1.5 0 00-.58-2.06z"/></svg>');
+
+const matchingInactive = svgToBase64('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l1.09 3.26L16 6l-3 2.18L14 12l-2-1.5L10 12l1-3.82L8 6l2.91-.74L12 2z"/><path d="M20 14l.54 1.63L22 16l-1.46.37L20 18l-.54-1.63L18 16l1.46-.37L20 14z"/></svg>');
+const matchingActive = svgToBase64('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l1.09 3.26L16 6l-3 2.18L14 12l-2-1.5L10 12l1-3.82L8 6l2.91-.74L12 2z"/><path d="M20 14l.54 1.63L22 16l-1.46.37L20 18l-.54-1.63L18 16l1.46-.37L20 14z"/></svg>');
+
+const mineInactive = svgToBase64('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.5-3 4-4 7-4s5.5 1 7 4"/></svg>');
+const mineActive = svgToBase64('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.5-3 4-4 7-4s5.5 1 7 4"/></svg>');
+
 export const appData = {
   statusTime: "9:41",
   home: {
@@ -170,9 +184,9 @@ export const appData = {
     ],
   },
   tabs: [
-    { id: "square", label: "穿搭广场", activeKey: "square" },
-    { id: "wardrobe", label: "我的衣橱", activeKey: "wardrobe" },
-    { id: "matching", label: "智能搭配", activeKey: "matching" },
-    { id: "mine", label: "我的", activeKey: "mine" },
+    { id: "square", label: "穿搭广场", activeKey: "square", icon: squareInactive, activeIcon: squareActive },
+    { id: "wardrobe", label: "我的衣橱", activeKey: "wardrobe", icon: wardrobeInactive, activeIcon: wardrobeActive },
+    { id: "matching", label: "智能搭配", activeKey: "matching", icon: matchingInactive, activeIcon: matchingActive },
+    { id: "mine", label: "我的", activeKey: "mine", icon: mineInactive, activeIcon: mineActive },
   ],
 };

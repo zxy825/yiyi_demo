@@ -107,13 +107,18 @@ function redirectToHome() {
 
 <style scoped lang="scss">
 .post-page {
-  padding-top: 24rpx;
+  padding-top: calc(var(--status-bar-height, 20px) + 24rpx);
 }
 
 .post-header {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  height: 88rpx;
+  /* #ifdef MP-WEIXIN */
+  padding-right: 180rpx;
+  /* #endif */
 }
 
 .close-button {
@@ -122,6 +127,7 @@ function redirectToHome() {
   justify-content: center;
   width: 64rpx;
   height: 64rpx;
+  z-index: 1;
 }
 
 .close-text {
@@ -134,6 +140,11 @@ function redirectToHome() {
   font-size: 32rpx;
   font-weight: 700;
   color: #111111;
+  flex: 1;
+  text-align: center;
+  /* #ifdef MP-WEIXIN */
+  margin-left: 116rpx;
+  /* #endif */
 }
 
 .publish-button {
@@ -142,6 +153,7 @@ function redirectToHome() {
   background: #e5e7eb;
   font-size: 24rpx;
   color: #ffffff;
+  z-index: 1;
 }
 
 .upload-card {

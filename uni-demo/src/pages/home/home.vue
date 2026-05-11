@@ -56,10 +56,11 @@
     </view>
 
     <view class="tab-bar">
-      <view v-for="tab in tabs" :key="tab.id" class="tab-item">
-        <text class="tab-label" :class="{ active: tab.activeKey === 'square' }">{{ tab.label }}</text>
-        <view class="tab-dot" :class="{ active: tab.activeKey === 'square' }"></view>
-      </view>
+      <button v-for="tab in pageTabs" :key="tab.id" class="tab-item" @tap="handleTabNavigate(tab.id)">
+        <image class="tab-icon" :src="tab.active ? tab.activeIcon : tab.icon" mode="aspectFit"></image>
+        <text class="tab-label" :class="{ active: tab.active }">{{ tab.label }}</text>
+        <view class="tab-dot" :class="{ active: tab.active }"></view>
+      </button>
       <view class="bottom-safe-space"></view>
     </view>
   </view>
@@ -70,7 +71,16 @@ import { appData } from "../../mock/app-data";
 
 const statusTime = appData.statusTime;
 const homeData = appData.home;
-const tabs = appData.tabs;
+const tabRouteMap = {
+  square: "/pages/home/home",
+  wardrobe: "/pages/wardrobe/wardrobe",
+  matching: "/pages/matching/matching",
+  mine: "/pages/profile/profile",
+};
+const pageTabs = appData.tabs.map((tab) => ({
+  ...tab,
+  active: tab.id === "square",
+}));
 
 /**
  * 跳转到搜索页。
@@ -89,6 +99,19 @@ function handlePostNavigate() {
     url: "/pages/post/post",
   });
 }
+
+/**
+ * 在四个主页面之间切换。
+ */
+function handleTabNavigate(tabId) {
+  if (tabId === "square") {
+    return;
+  }
+
+  uni.reLaunch({
+    url: tabRouteMap[tabId],
+  });
+}
 </script>
 
 <style scoped lang="scss">
@@ -100,6 +123,9 @@ function handlePostNavigate() {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  /* #ifdef MP-WEIXIN */
+  padding-right: 190rpx;
+  /* #endif */
 }
 
 .page-title {

@@ -23,6 +23,30 @@
         "navigationBarTitleText": "发布 OOTD",
         "backgroundColor": "#ffffff"
       }
+    },
+    {
+      "path": "pages/wardrobe/wardrobe",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "我的衣橱",
+        "backgroundColor": "#ffffff"
+      }
+    },
+    {
+      "path": "pages/matching/matching",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "智能搭配",
+        "backgroundColor": "#f9f9f9"
+      }
+    },
+    {
+      "path": "pages/profile/profile",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "我的",
+        "backgroundColor": "#ffffff"
+      }
     }
   ],
   "globalStyle": {

@@ -61,6 +61,52 @@ button::after {
   height: calc(28rpx + #{$safe-bottom});
 }
 
+.tab-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: #ffffff;
+  border-top: 2rpx solid #f1f5f9;
+}
+
+.tab-item {
+  display: inline-flex;
+  width: 25%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 12rpx;
+}
+
+.tab-icon {
+  width: 48rpx;
+  height: 48rpx;
+  margin-bottom: 4rpx;
+}
+
+.tab-label {
+  font-size: 22rpx;
+  color: #9ca3af;
+}
+
+.tab-label.active {
+  color: #000000;
+  font-weight: 600;
+}
+
+.tab-dot {
+  width: 8rpx;
+  height: 8rpx;
+  margin-top: 8rpx;
+  border-radius: 999rpx;
+  background: transparent;
+}
+
+.tab-dot.active {
+  background: #000000;
+}
+
 .icon-button {
   display: flex;
   align-items: center;
